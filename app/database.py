@@ -13,7 +13,7 @@ DATABASE_URL = f"sqlite:///{DATABASE_FILE}"
 
 
 class Base(DeclarativeBase):
-    """Declarative base for ORM models."""
+    pass
 
 
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
@@ -22,7 +22,6 @@ SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
 @contextmanager
 def get_session() -> Iterator[Session]:
-    """Provide a transactional scope around a series of operations."""
     db = SessionLocal()
     try:
         yield db
